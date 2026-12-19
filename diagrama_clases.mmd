@@ -1,0 +1,39 @@
+classDiagram
+    class Celda {
+        +int valor
+        +bool eliminada
+        +es_comodin() bool
+    }
+
+    class ReglaFase {
+        +int numero_fase
+        +str descripcion
+        +es_pareja_valida(a: int, b: int) bool
+    }
+
+    class Tablero {
+        +int filas
+        +int columnas
+        +list~list~Celda~~ rejilla
+        +inicializar() None
+        +estan_conectadas(f1: int, c1: int, f2: int, c2: int) bool
+        +eliminar_pareja(f1: int, c1: int, f2: int, c2: int) None
+        +quedan_numeros() bool
+        +mostrar() None
+    }
+
+    class Juego {
+        +Tablero tablero
+        +ReglaFase regla_actual
+        +int racha
+        +int comodines
+        +int errores
+        +int max_errores
+        +iniciar() None
+        +procesar_jugada(coord1: str, coord2: str, usar_comodin: bool) bool
+        +avanzar_fase() None
+    }
+
+    Tablero "1" *-- "*" Celda : contiene
+    Juego "1" *-- "1" Tablero : gestiona
+    Juego "1" *-- "1" ReglaFase : aplica
