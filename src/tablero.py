@@ -15,7 +15,9 @@ class Tablero:
         ]
 
     def estan_conectadas(self, f1: int, c1: int, f2: int, c2: int) -> bool:
-        return (f1, c1) != (f2, c2)
+        if f1 == f2 and c1 == c2:
+            return False
+        return abs(f1 - f2) + abs(c1 - c2) == 1
 
     def eliminar_pareja(self, f1: int, c1: int, f2: int, c2: int) -> None:
         self.rejilla[f1][c1].eliminada = True
